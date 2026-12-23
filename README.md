@@ -1,4 +1,4 @@
-# Hochzeitseinladung – Maryam El Masri & Mohammad Itani
+# Hochzeitseinladung – Maryam El Masri & Mohamed Itani
 
 Statisches Bundle exakt der Einladung (gleiche App, gleiches Theme,
 alle Fotos) für GitHub Pages. Persönliche Link-Parameter wirken
