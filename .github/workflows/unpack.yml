@@ -1,0 +1,38 @@
+name: Einmalig entpacken
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZIP entpacken, Root ersetzen, Mohamed pruefen
+        run: |
+          set -euo pipefail
+          test -f github-pages.zip
+          rm -rf /tmp/bundle
+          mkdir -p /tmp/bundle
+          unzip -q github-pages.zip -d /tmp/bundle
+          src=/tmp/bundle
+          if [ ! -f "$src/index.html" ]; then
+            d=$(find "$src" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$d" ] && [ -f "$d/index.html" ]; then src="$d"; fi
+          fi
+          test -f "$src/index.html"
+          echo "Bundle-Inhalt:"
+          find "$src" -maxdepth 2 -print | sort
+          grep -R -I -q "Mohamed" "$src"
+          if grep -R -I -q "Mohammad" "$src"; then echo "FEHLER: Mohammad noch im Bundle"; grep -R -I -n "Mohammad" "$src" | head -n 20; exit 1; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a "$src"/. .
+          rm -f github-pages.zip
+          rm -f .github/workflows/unpack.yml
+          find .github -type d -empty -delete 2>/dev/null || true
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Neues github-pages.zip entpackt: Root ersetzt (Mohamed)"
+          git push
