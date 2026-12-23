@@ -1,4 +1,4 @@
-# Hochzeitseinladung – Maryam El Masri & Mohamed Itani
+# Hochzeitseinladung – Maryam El Masri & Mohamad Walid Itani
 
 Statisches Bundle exakt der Einladung (gleiche App, gleiches Theme,
 alle Fotos) für GitHub Pages. Persönliche Link-Parameter wirken
@@ -34,7 +34,7 @@ Beispiele (an die eigene Pages-Adresse anhängen):
 
 `?admin=1` an die Adresse anhängen: Dann erscheint oben der
 Link-Generator (Gast eintragen, fertigen Direkt-Link kopieren,
-senden) und unten der Bereich für Namen/Video/Rückmeldungen.
+senden) und unten der Bereich für Namen/QR-Code/Rückmeldungen.
 Normale Gäste sehen davon nichts.
 
 ## Rückmeldung – wichtig
