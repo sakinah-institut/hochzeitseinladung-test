@@ -1,0 +1,34 @@
+name: Extract zip
+on:
+  push:
+    paths:
+      - github-pages.zip
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and replace root
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/extracted && mkdir -p /tmp/extracted
+          unzip -q github-pages.zip -d /tmp/extracted
+          SRC=/tmp/extracted
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/extracted -maxdepth 3 -name index.html | head -n 1)
+            test -n "$INNER"
+            SRC=$(dirname "$INNER")
+          fi
+          test -f "$SRC/index.html"
+          rm -rf "$SRC/__MACOSX"
+          find "$SRC" -name .DS_Store -delete
+          rsync -a --delete --exclude=.git --exclude=.github --exclude=github-pages.zip "$SRC"/ ./
+          rm -f github-pages.zip .github/workflows/extract-zip.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace site files from github-pages.zip"
+          git push
